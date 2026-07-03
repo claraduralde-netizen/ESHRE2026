@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESHRE 2026 — Programme by Theme</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;color:#1a2332;font-size:14px}
+header{background:linear-gradient(135deg,#1a1a2e,#0f3460);color:white;padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.3rem;font-weight:900}
+.sub{font-size:0.8rem;opacity:0.78;margin-top:3px}
+.meta{text-align:right;font-size:0.74rem;opacity:0.85;line-height:1.7}
+
+.search-bar{background:white;border-bottom:1px solid #dde3ea;padding:10px 16px;display:flex;gap:8px;align-items:center}
+.search-bar input{flex:1;border:1.5px solid #ccd3dc;border-radius:7px;padding:7px 12px;font-size:0.85rem;outline:none}
+.search-bar button{background:#0f3460;color:white;border:none;padding:7px 14px;border-radius:7px;cursor:pointer;font-size:0.82rem}
+#src-count{font-size:0.75rem;color:#888;white-space:nowrap}
+
+.tabs{display:flex;background:white;border-bottom:2px solid #dde3ea;padding:0 14px;overflow-x:auto;gap:2px}
+.tab{padding:9px 14px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;font-weight:700;font-size:0.78rem;color:#667;transition:all 0.15s;margin-bottom:-2px}
+.tab.active{border-bottom-color:currentColor}
+.tab.t-all{color:#0f3460}.tab.t-all.active{border-bottom-color:#0f3460}
+.tab.t-nursing{color:#00a86b}.tab.t-nursing.active{border-bottom-color:#00a86b}
+.tab.t-prog{color:#e91e8c}.tab.t-prog.active{border-bottom-color:#e91e8c}
+.tab.t-urinary{color:#c89600}.tab.t-urinary.active{border-bottom-color:#c89600}
+.tab.t-ai{color:#dc2626}.tab.t-ai.active{border-bottom-color:#dc2626}
+.tab.t-competitor{color:#7c3aed}.tab.t-competitor.active{border-bottom-color:#7c3aed}
+.tab.t-poseidon{color:#ea580c}.tab.t-poseidon.active{border-bottom-color:#ea580c}
+
+.container{max-width:1060px;margin:16px auto;padding:0 14px}
+
+.sess-card{background:white;border:1px solid #e4e8ef;border-radius:0;margin-top:1px;overflow:hidden;transition:box-shadow 0.15s}
+.sess-card:hover{box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.sess-card:last-child{border-radius:0 0 8px 8px;margin-bottom:16px}
+.sess-hdr{padding:9px 14px;display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.sess-hdr:hover{background:#fafbfc}
+.col-time{min-width:82px}
+.time-pill{font-size:0.7rem;font-weight:700;color:#555;background:#ebebeb;padding:2px 6px;border-radius:4px;display:inline-block;margin-bottom:3px;white-space:nowrap}
+.day-pill{font-size:0.6rem;font-weight:700;padding:1px 6px;border-radius:3px;color:white;display:inline-block}
+.dp-sun{background:#94a3b8}.dp-mon{background:#2563eb}.dp-tue{background:#7c3aed}.dp-wed{background:#059669}
+.col-room{min-width:110px}
+.room-pill{font-size:0.68rem;font-weight:700;color:#444;background:#f0f0f0;border:1px solid #ddd;padding:2px 7px;border-radius:4px;display:inline-block}
+.room-pill.tbc{color:#bbb;border-style:dashed}
+.col-info{flex:1}
+.type-pill{font-size:0.62rem;font-weight:800;padding:1px 7px;border-radius:3px;color:white;display:inline-block;margin-bottom:3px}
+.sess-title{font-weight:700;font-size:0.86rem;color:#1a2332;line-height:1.35}
+.sess-chairs{font-size:0.72rem;color:#888;font-style:italic;margin-top:2px}
+.sess-note{font-size:0.68rem;color:#d97706;margin-top:2px}
+.expand-icon{color:#ccc;font-size:0.8rem;flex-shrink:0;transition:transform 0.18s;margin-top:3px}
+.sess-card.open .expand-icon{transform:rotate(180deg)}
+.talks-body{display:none;border-top:1px solid #f0f0f0}
+.sess-card.open .talks-body{display:block}
+.talk-row{display:grid;grid-template-columns:80px 1fr;padding:6px 14px 6px 20px;border-bottom:1px solid #f5f5f5;gap:8px;align-items:start}
+.talk-row:last-child{border-bottom:none}
+.talk-row:nth-child(even){background:#fdfeff}
+.talk-time{font-size:0.68rem;color:#aaa;font-weight:600;padding-top:1px;white-space:nowrap}
+.talk-title{font-size:0.8rem;color:#1a2332;line-height:1.3}
+.talk-title.star{font-weight:700}
+.talk-title.star::before{content:"★ ";color:#f59e0b}
+.talk-author{font-size:0.72rem;color:#666;margin-top:1px;font-style:italic}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">ESHRE 2026 — Interactive Programme</div>
+    <div class="sub">ExCeL London · 5–8 July 2026 · Verified against official ESHRE programme</div>
+  </div>
+  <div class="meta">All times CEST (UTC+2)<br>London BST = CEST −1h</div>
+</header>
+
+<div class="search-bar">
+  <input type="text" id="si" placeholder="Search session, speaker, topic…" oninput="doSearch()">
+  <button onclick="clearSearch()">✕ Clear</button>
+  <span id="src-count"></span>
+</div>
+
+<div class="tabs">
+  <div class="tab t-all active" onclick="go('all',this)">📋 All</div>
+  <div class="tab t-nursing"   onclick="go('nursing',this)">🟢 Nursing</div>
+  <div class="tab t-prog"      onclick="go('prog',this)">🩷 Progesterone</div>
+  <div class="tab t-urinary"   onclick="go('urinary',this)">🟡 Urinary Gonads</div>
+  <div class="tab t-ai"        onclick="go('ai',this)">🔴 AI</div>
+  <div class="tab t-competitor" onclick="go('competitor',this)">🟣 Competitors</div>
+  <div class="tab t-poseidon"  onclick="go('poseidon',this)">🟠 POSEIDON</div>
+</div>
+
+<div class="container" id="container">
+<div class="blk-hdr" data-b="nursing" style="background:#00a86b;color:white;padding:10px 14px;font-weight:800;font-size:0.9rem;margin-top:14px;border-radius:8px 8px 0 0;">🟢 Nursing</div>
+<div class="sess-card" data-b="nursing" data-block="nursing" data-search="The human side of MAR: leadership and team dynamics Chair: Alessandra Alteri (Italy) Safety and leadership: what IVF can learn from the military Jordon Swain — USA Creating a resilient team: teamwork, stress and burnout prevention Bryan Woodward — UK The importance of leadership in IVF Simon Sondergaard Mathiasen — USA Female leadership in ART: barriers and strengths Lesley Regan — UK Managing change in IVF: from resistance to opportunity Antonio Requena Miranda — Spain Managing the unexpected: decision-making and situational awareness in ART Amelia Rodriguez Aranda — Spain Effective communication in multidisciplinary ART teams Neelke De Munck — Belgium Putting non-technical skills into practice Simon Sondergaard Mathiasen — USA">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">09:00–17:00</div><br><span class="day-pill dp-sun">Sun 5 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Trinity 4+5</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#00a86b">PCC10 · Full day ★</span>
+      <div class="sess-title">The human side of MAR: leadership and team dynamics</div>
+      <div class="sess-chairs">Chair: Alessandra Alteri (Italy)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">09:00</span>
+          <div class="talk-info">
+            <div class="talk-title">Safety and leadership: what IVF can learn from the military</div>
+            <div class="talk-author">Jordon Swain — USA</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">09:45</span>
+          <div class="talk-info">
+            <div class="talk-title">Creating a resilient team: teamwork, stress and burnout prevention</div>
+            <div class="talk-author">Bryan Woodward — UK</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">11:00</span>
+          <div class="talk-info">
+            <div class="talk-title">The importance of leadership in IVF</div>
+            <div class="talk-author">Simon Sondergaard Mathiasen — USA</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">11:45</span>
+          <div class="talk-info">
+            <div class="talk-title">Female leadership in ART: barriers and strengths</div>
+            <div class="talk-author">Lesley Regan — UK</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">13:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Managing change in IVF: from resistance to opportunity</div>
+            <div class="talk-author">Antonio Requena Miranda — Spain</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">14:15</span>
+          <div class="talk-info">
+            <div class="talk-title">Managing the unexpected: decision-making and situational awareness in ART</div>
+            <div class="talk-author">Amelia Rodriguez Aranda — Spain</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">15:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Effective communication in multidisciplinary ART teams</div>
+            <div class="talk-author">Neelke De Munck — Belgium</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">16:15</span>
+          <div class="talk-info">
+            <div class="talk-title">Putting non-technical skills into practice</div>
+            <div class="talk-author">Simon Sondergaard Mathiasen — USA</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="nursing" data-block="nursing" data-search="Where are we in building new families? (selected talks) Chairs: Mariana Moura-Ramos (PT) · Nicola Williams (UK) Preparing staff to support trans people in family-building Damien Riggs — Australia Supporting staff in managing emotions, personal values and professional boundaries Fabiola Fedele — Italy Future reproductive technologies and the diversification of the family Stephen Wilkinson — UK">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">13:30–16:45</div><br><span class="day-pill dp-sun">Sun 5 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Trinity 4+5</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#00a86b">PCC04 · Selected talks</span>
+      <div class="sess-title">Where are we in building new families? (selected talks)</div>
+      <div class="sess-chairs">Chairs: Mariana Moura-Ramos (PT) · Nicola Williams (UK)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">13:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Preparing staff to support trans people in family-building</div>
+            <div class="talk-author">Damien Riggs — Australia</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">14:15</span>
+          <div class="talk-info">
+            <div class="talk-title">Supporting staff in managing emotions, personal values and professional boundaries</div>
+            <div class="talk-author">Fabiola Fedele — Italy</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">16:15</span>
+          <div class="talk-info">
+            <div class="talk-title">Future reproductive technologies and the diversification of the family</div>
+            <div class="talk-author">Stephen Wilkinson — UK</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="nursing" data-block="nursing" data-search="Psychological impact on medically assisted reproduction Chairs: Verena Ehrbar (CH) · Jacky Boivin (UK) Distinct dyadic trajectories of depression and anxiety in couples undergoing MAR: 2-year latent class growth analysis Katherine Péloquin — Canada Overestimation of anxiety, depression and eating disorders in women with PCOS Tamara Jannink — Netherlands In vitro fertilisation and new-onset mental illness Dalia Limor Karol — Canada Psychological resilience in men from couples undergoing ICSI is associated with blastocyst quality Georges Raad — Lebanon Psychological impact of pregnancy loss before 24 weeks across time and income settings: umbrella review Joshua Odendaal — UK">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">15:15–16:30</div><br><span class="day-pill dp-mon">Mon 6 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Capital Suite 1</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#00a86b">Session 26</span>
+      <div class="sess-title">Psychological impact on medically assisted reproduction</div>
+      <div class="sess-chairs">Chairs: Verena Ehrbar (CH) · Jacky Boivin (UK)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">15:15–15:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Distinct dyadic trajectories of depression and anxiety in couples undergoing MAR: 2-year latent class growth analysis</div>
+            <div class="talk-author">Katherine Péloquin — Canada</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">15:30–15:45</span>
+          <div class="talk-info">
+            <div class="talk-title">Overestimation of anxiety, depression and eating disorders in women with PCOS</div>
+            <div class="talk-author">Tamara Jannink — Netherlands</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">15:45–16:00</span>
+          <div class="talk-info">
+            <div class="talk-title">In vitro fertilisation and new-onset mental illness</div>
+            <div class="talk-author">Dalia Limor Karol — Canada</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">16:00–16:15</span>
+          <div class="talk-info">
+            <div class="talk-title">Psychological resilience in men from couples undergoing ICSI is associated with blastocyst quality</div>
+            <div class="talk-author">Georges Raad — Lebanon</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">16:15–16:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Psychological impact of pregnancy loss before 24 weeks across time and income settings: umbrella review</div>
+            <div class="talk-author">Joshua Odendaal — UK</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="nursing" data-block="nursing" data-search="Advancing fertility care: integrating innovation, patient experience and professional competence Chair: Manuela Perrotta (UK) Beyond ESHRE certification: skills, knowledge and career progression of nurses and midwives in reproductive medicine Sara Somers — Belgium Development of an impact scale for men experiencing infertility problems Hande Yağcan — Turkey Beyond medical treatment: addressing the emotional and spiritual dimensions of infertility Madeleine Bernet — Switzerland Virtual reality for reducing pain and anxiety during oocyte retrieval: a randomised controlled trial Li Wang — China">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">17:00–18:00</div><br><span class="day-pill dp-mon">Mon 6 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Capital Suite 7–12</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#00a86b">Session 31</span>
+      <div class="sess-title">Advancing fertility care: integrating innovation, patient experience and professional competence</div>
+      <div class="sess-chairs">Chair: Manuela Perrotta (UK)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">17:00–17:15</span>
+          <div class="talk-info">
+            <div class="talk-title star">Beyond ESHRE certification: skills, knowledge and career progression of nurses and midwives in reproductive medicine</div>
+            <div class="talk-author">Sara Somers — Belgium</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">17:15–17:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Development of an impact scale for men experiencing infertility problems</div>
+            <div class="talk-author">Hande Yağcan — Turkey</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">17:30–17:45</span>
+          <div class="talk-info">
+            <div class="talk-title">Beyond medical treatment: addressing the emotional and spiritual dimensions of infertility</div>
+            <div class="talk-author">Madeleine Bernet — Switzerland</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">17:45–18:00</span>
+          <div class="talk-info">
+            <div class="talk-title star">Virtual reality for reducing pain and anxiety during oocyte retrieval: a randomised controlled trial</div>
+            <div class="talk-author">Li Wang — China</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="nursing" data-block="nursing" data-search="Engaging the next generation of digital-native patients Chairs: Dinka Pavicic Baldani (HR) · Rami Wakim (UK) Healthtech in fertility care: personalising treatment for the digital age Julie Morgan — UK Preconditions to parenthood: changes over time and generations Maja Bodin — Sweden">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">11:45–12:45</div><br><span class="day-pill dp-tue">Tue 7 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">George V 3+4</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#00a86b">Session 50</span>
+      <div class="sess-title">Engaging the next generation of digital-native patients</div>
+      <div class="sess-chairs">Chairs: Dinka Pavicic Baldani (HR) · Rami Wakim (UK)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">11:45–12:05</span>
+          <div class="talk-info">
+            <div class="talk-title star">Healthtech in fertility care: personalising treatment for the digital age</div>
+            <div class="talk-author">Julie Morgan — UK</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">12:15–12:35</span>
+          <div class="talk-info">
+            <div class="talk-title">Preconditions to parenthood: changes over time and generations</div>
+            <div class="talk-author">Maja Bodin — Sweden</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="nursing" data-block="nursing" data-search="Patient session: Fertility@Work — navigating infertility in the workplace Chairs: Maciej Śmiechowski (PL) · Irina Popova (BG) Cycling from work: normalizing infertility treatments in employment contracts Laura Sgureva-Cox — Finland Fertility is not a private matter! Mie Marie Brøggler — Denmark Hitting the limits: when fertility treatment and work collide Kristin Keveloh — Germany">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">14:00–15:00</div><br><span class="day-pill dp-tue">Tue 7 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">George V 3+4</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#00a86b">Session 56</span>
+      <div class="sess-title">Patient session: Fertility@Work — navigating infertility in the workplace</div>
+      <div class="sess-chairs">Chairs: Maciej Śmiechowski (PL) · Irina Popova (BG)</div><div class="sess-note">⚠ Overlaps with IBSA satellite (14:00–15:15)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">14:00–14:15</span>
+          <div class="talk-info">
+            <div class="talk-title">Cycling from work: normalizing infertility treatments in employment contracts</div>
+            <div class="talk-author">Laura Sgureva-Cox — Finland</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">14:20–14:35</span>
+          <div class="talk-info">
+            <div class="talk-title">Fertility is not a private matter!</div>
+            <div class="talk-author">Mie Marie Brøggler — Denmark</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">14:40–14:55</span>
+          <div class="talk-info">
+            <div class="talk-title">Hitting the limits: when fertility treatment and work collide</div>
+            <div class="talk-author">Kristin Keveloh — Germany</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="nursing" data-block="nursing" data-search="How to address healthcare professionals' concerns and difficulties in ART Chairs: Juliana Pedro (PT) · Cathy Herbrand (UK) Which are the difficulties of the HCP in ART in dealing with patients? Tewes Wischmann — Germany How can psychologists help/support the HCP team in ART? Elizabeth Grill — USA">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">14:00–15:00</div><br><span class="day-pill dp-tue">Tue 7 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">George V 3+4</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#00a86b">Session 57</span>
+      <div class="sess-title">How to address healthcare professionals' concerns and difficulties in ART</div>
+      <div class="sess-chairs">Chairs: Juliana Pedro (PT) · Cathy Herbrand (UK)</div><div class="sess-note">⚠ Overlaps with IBSA satellite (14:00–15:15)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">14:00–14:20</span>
+          <div class="talk-info">
+            <div class="talk-title">Which are the difficulties of the HCP in ART in dealing with patients?</div>
+            <div class="talk-author">Tewes Wischmann — Germany</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">14:30–14:50</span>
+          <div class="talk-info">
+            <div class="talk-title">How can psychologists help/support the HCP team in ART?</div>
+            <div class="talk-author">Elizabeth Grill — USA</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="nursing" data-block="nursing" data-search="Information needs and psychosocial experience of donor families Chairs: Mariana Moura-Ramos (PT) · Valerie Peddie (UK) Critical gaps in psychosocial support for donor conception recipients: survey of 1,103 Rebecca Kearns — UK Reducing treatment discontinuation between first and second IVF attempts: value of a multicycle approach Alessandro Ruffa — Italy Navigating donor siblings: parental concerns about emotional impact and unknown numbers Hayley King — UK Egg-sharing in the UK: psychological attitudes, motivations and lived experiences Tia Hunjan — UK">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">17:00–18:00</div><br><span class="day-pill dp-tue">Tue 7 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Capital Suite 7–12</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#00a86b">Session 68</span>
+      <div class="sess-title">Information needs and psychosocial experience of donor families</div>
+      <div class="sess-chairs">Chairs: Mariana Moura-Ramos (PT) · Valerie Peddie (UK)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">17:00–17:15</span>
+          <div class="talk-info">
+            <div class="talk-title">Critical gaps in psychosocial support for donor conception recipients: survey of 1,103</div>
+            <div class="talk-author">Rebecca Kearns — UK</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">17:15–17:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Reducing treatment discontinuation between first and second IVF attempts: value of a multicycle approach</div>
+            <div class="talk-author">Alessandro Ruffa — Italy</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">17:30–17:45</span>
+          <div class="talk-info">
+            <div class="talk-title">Navigating donor siblings: parental concerns about emotional impact and unknown numbers</div>
+            <div class="talk-author">Hayley King — UK</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">17:45–18:00</span>
+          <div class="talk-info">
+            <div class="talk-title">Egg-sharing in the UK: psychological attitudes, motivations and lived experiences</div>
+            <div class="talk-author">Tia Hunjan — UK</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="nursing" data-block="nursing" data-search="Poster discussion session – Nursing and Midwifery  Preconception care meets AI: evaluating generative AI and large language models Yiming Ma — UK Fertility preservation decision aids for women with cancer: systematic review Xiaoling Yuan — China Digital health application in an IVF setting: user satisfaction study Maja Kyndi — Denmark Midwifery students' knowledge and attitudes towards proactive egg freezing Maria Ekstrand Ragnar — Sweden Avoidable lifestyle exposure to endocrine disruptors with potential impact on fertility Abraham Zavala-Garcia — Spain Prediction of live birth after IUI using Hunault and revised natural conception prediction models Lara Janssens — Belgium">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">11:45–12:45</div><br><span class="day-pill dp-wed">Wed 8 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Auditorium</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#00a86b">Poster 91 ★</span>
+      <div class="sess-title">Poster discussion session – Nursing and Midwifery</div>
+      
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">11:45–11:55</span>
+          <div class="talk-info">
+            <div class="talk-title star">Preconception care meets AI: evaluating generative AI and large language models</div>
+            <div class="talk-author">Yiming Ma — UK</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">11:55–12:05</span>
+          <div class="talk-info">
+            <div class="talk-title">Fertility preservation decision aids for women with cancer: systematic review</div>
+            <div class="talk-author">Xiaoling Yuan — China</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">12:05–12:15</span>
+          <div class="talk-info">
+            <div class="talk-title">Digital health application in an IVF setting: user satisfaction study</div>
+            <div class="talk-author">Maja Kyndi — Denmark</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">12:15–12:25</span>
+          <div class="talk-info">
+            <div class="talk-title">Midwifery students' knowledge and attitudes towards proactive egg freezing</div>
+            <div class="talk-author">Maria Ekstrand Ragnar — Sweden</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">12:25–12:35</span>
+          <div class="talk-info">
+            <div class="talk-title">Avoidable lifestyle exposure to endocrine disruptors with potential impact on fertility</div>
+            <div class="talk-author">Abraham Zavala-Garcia — Spain</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">12:35–12:45</span>
+          <div class="talk-info">
+            <div class="talk-title">Prediction of live birth after IUI using Hunault and revised natural conception prediction models</div>
+            <div class="talk-author">Lara Janssens — Belgium</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="nursing" data-block="nursing" data-search="Advancing safety and quality standards in SoHOs (tissues and cells) Chairs: Edith Coonen (NL) · Thomas Strowitzki (DE) The new EDQM guide: strengthening safety and quality in MAR Thomas Ebner — Austria ECDC Guidelines: preventing donor-derived transmission of communicable diseases in MAR Jenny Mohseni Skoglund — Sweden">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">11:45–12:45</div><br><span class="day-pill dp-wed">Wed 8 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">George V 1+2</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#00a86b">Session 86</span>
+      <div class="sess-title">Advancing safety and quality standards in SoHOs (tissues and cells)</div>
+      <div class="sess-chairs">Chairs: Edith Coonen (NL) · Thomas Strowitzki (DE)</div><div class="sess-note">⚠ Overlaps with Poster 91 — choose one</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">11:45–12:05</span>
+          <div class="talk-info">
+            <div class="talk-title">The new EDQM guide: strengthening safety and quality in MAR</div>
+            <div class="talk-author">Thomas Ebner — Austria</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">12:15–12:35</span>
+          <div class="talk-info">
+            <div class="talk-title">ECDC Guidelines: preventing donor-derived transmission of communicable diseases in MAR</div>
+            <div class="talk-author">Jenny Mohseni Skoglund — Sweden</div>
+          </div>
+        </div></div>
+</div>
+<div class="blk-hdr" data-b="prog" style="background:#e91e8c;color:white;padding:10px 14px;font-weight:800;font-size:0.9rem;margin-top:14px;border-radius:8px 8px 0 0;">🩷 Progesterone</div>
+<div class="sess-card" data-b="prog" data-block="prog" data-search="Determinants and interventions for short term outcome (progesterone talk) Chair: Gorka Barrenetxea Ziarrusta (Spain) Progesterone luteal-phase support (LPS) in modified natural cycle FET among women of advanced reproductive age or low ovarian reserve Amalie Somuncu Johansen — Denmark">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">16:00–16:15</div><br><span class="day-pill dp-mon">Mon 6 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">George V 3+4</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#e91e8c">Session 25 · Talk</span>
+      <div class="sess-title">Determinants and interventions for short term outcome (progesterone talk)</div>
+      <div class="sess-chairs">Chair: Gorka Barrenetxea Ziarrusta (Spain)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">16:00–16:15</span>
+          <div class="talk-info">
+            <div class="talk-title">Progesterone luteal-phase support (LPS) in modified natural cycle FET among women of advanced reproductive age or low ovarian reserve</div>
+            <div class="talk-author">Amalie Somuncu Johansen — Denmark</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="prog" data-block="prog" data-search="Progesterone in Early Pregnancy: Current Evidence and Future Research Horizons Chair: Peter Humaidan (Denmark) Luteal phase defect and reproductive outcomes: current evidence and research priorities Pedro Melo — UK Comparisons of luteal support from real world evidence and future directions Tom Bamford — UK Q&A Peter Humaidan — Denmark">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">09:30–10:30</div><br><span class="day-pill dp-tue">Tue 7 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Capital Suites 14–16</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#e91e8c">Satellite · Besins ★</span>
+      <div class="sess-title">Progesterone in Early Pregnancy: Current Evidence and Future Research Horizons</div>
+      <div class="sess-chairs">Chair: Peter Humaidan (Denmark)</div><div class="sess-note">⚠ Competitive intelligence — Besins positioning luteal support with UK KOLs</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">09:35–09:55</span>
+          <div class="talk-info">
+            <div class="talk-title star">Luteal phase defect and reproductive outcomes: current evidence and research priorities</div>
+            <div class="talk-author">Pedro Melo — UK</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">09:55–10:15</span>
+          <div class="talk-info">
+            <div class="talk-title star">Comparisons of luteal support from real world evidence and future directions</div>
+            <div class="talk-author">Tom Bamford — UK</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:15–10:25</span>
+          <div class="talk-info">
+            <div class="talk-title">Q&A</div>
+            <div class="talk-author">Peter Humaidan — Denmark</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="prog" data-block="prog" data-search="Endometrial preparation to frozen embryo transfer under the spotlight (progesterone talk) Chairs: Shari Mackens (BE) · Alberto Vaiarelli (IT) Impact of pre-transfer serum progesterone fluctuation on implantation in single euploid HRT-FET cycles Suzan Samir — UAE">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">10:00–11:30</div><br><span class="day-pill dp-tue">Tue 7 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Capital Suite 7–12</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#e91e8c">Session 46 · Talk</span>
+      <div class="sess-title">Endometrial preparation to frozen embryo transfer under the spotlight (progesterone talk)</div>
+      <div class="sess-chairs">Chairs: Shari Mackens (BE) · Alberto Vaiarelli (IT)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">11:15–11:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Impact of pre-transfer serum progesterone fluctuation on implantation in single euploid HRT-FET cycles</div>
+            <div class="talk-author">Suzan Samir — UAE</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="prog" data-block="prog" data-search="Poster discussion session – Implantation and early pregnancy (progesterone talks) Chair: Linda Stevens Brentjens (NL) Progesterone vaginal gel monotherapy versus combined regimen for luteal support in HRT-FET: equivalent pregnancy outcomes but differential predictive utility of serum progesterone Na Li — China LAMB3 at the maternal-fetal interface: association with endoglandular trophoblast invasion and progesterone-dependent regulation Pia Moser — Austria">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">15:15–16:25</div><br><span class="day-pill dp-tue">Tue 7 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Capital Suite 7–12</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#e91e8c">Session 65 · Poster talks</span>
+      <div class="sess-title">Poster discussion session – Implantation and early pregnancy (progesterone talks)</div>
+      <div class="sess-chairs">Chair: Linda Stevens Brentjens (NL)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">15:45–15:55</span>
+          <div class="talk-info">
+            <div class="talk-title star">Progesterone vaginal gel monotherapy versus combined regimen for luteal support in HRT-FET: equivalent pregnancy outcomes but differential predictive utility of serum progesterone</div>
+            <div class="talk-author">Na Li — China</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">16:15–16:25</span>
+          <div class="talk-info">
+            <div class="talk-title">LAMB3 at the maternal-fetal interface: association with endoglandular trophoblast invasion and progesterone-dependent regulation</div>
+            <div class="talk-author">Pia Moser — Austria</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="prog" data-block="prog" data-search="FET strategies in 2026 — 3 consecutive progesterone presentations Chair: Christos Venetis (Greece) Comparative effectiveness of endometrial preparation strategies for FET: network meta-analysis Mikaiel Shuaib — UK Do serum progesterone levels on embryo transfer day predict live birth in true natural cycle FET? Koroglu Nadiye — Turkey Midluteal serum progesterone pharmacokinetics across exogenous luteal support regimens versus the true natural cycle: RCT Elena Labarta — Spain Route and dose-dependent differences in endometrial progesterone and cortisone intracrinology: secondary analysis of RCT Maria Salvaleda — Spain">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">17:00–18:00</div><br><span class="day-pill dp-tue">Tue 7 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Capital Hall</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#e91e8c">Session 67 ★</span>
+      <div class="sess-title">FET strategies in 2026 — 3 consecutive progesterone presentations</div>
+      <div class="sess-chairs">Chair: Christos Venetis (Greece)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">17:00–17:15</span>
+          <div class="talk-info">
+            <div class="talk-title">Comparative effectiveness of endometrial preparation strategies for FET: network meta-analysis</div>
+            <div class="talk-author">Mikaiel Shuaib — UK</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">17:15–17:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Do serum progesterone levels on embryo transfer day predict live birth in true natural cycle FET?</div>
+            <div class="talk-author">Koroglu Nadiye — Turkey</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">17:30–17:45</span>
+          <div class="talk-info">
+            <div class="talk-title star">Midluteal serum progesterone pharmacokinetics across exogenous luteal support regimens versus the true natural cycle: RCT</div>
+            <div class="talk-author">Elena Labarta — Spain</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">17:45–18:00</span>
+          <div class="talk-info">
+            <div class="talk-title">Route and dose-dependent differences in endometrial progesterone and cortisone intracrinology: secondary analysis of RCT</div>
+            <div class="talk-author">Maria Salvaleda — Spain</div>
+          </div>
+        </div></div>
+</div>
+<div class="blk-hdr" data-b="urinary" style="background:#c89600;color:white;padding:10px 14px;font-weight:800;font-size:0.9rem;margin-top:14px;border-radius:8px 8px 0 0;">🟡 Urinary Gonadotropins</div>
+<div class="sess-card" data-b="urinary" data-block="urinary" data-search="What is new in PCOS? Chair: Roy Homburg (UK) GLP-1 receptor agonists for the improvement of cardiometabolic outcomes in women with PCOS: systematic review and network meta-analysis Zachary Nash — UK Metabolomic profiling of PCOS: insights from the UK Biobank Stylianos Vagios — USA Impaired uterine developmental programming in PCOS: impact of reduced dimensions and morphological anomalies on ART pregnancy loss Yun Xie — China Extended letrozole protocol versus letrozole-inositol combination for ovulation induction in letrozole-resistant PCOS Ahmed Soliman — Egypt Inositol supplementation in PCOS: systematic review of RCTs focusing on data integrity Joyce Sung — Australia Letrozole versus clomifene ± metformin for ovulation induction in PCOS (LOCI): multicentre 2×2 factorial RCT Pedro Melo — UK">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">10:00–11:30</div><br><span class="day-pill dp-mon">Mon 6 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Victoria 1–6</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#c89600">Session 03</span>
+      <div class="sess-title">What is new in PCOS?</div>
+      <div class="sess-chairs">Chair: Roy Homburg (UK)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">10:00–10:15</span>
+          <div class="talk-info">
+            <div class="talk-title">GLP-1 receptor agonists for the improvement of cardiometabolic outcomes in women with PCOS: systematic review and network meta-analysis</div>
+            <div class="talk-author">Zachary Nash — UK</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:15–10:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Metabolomic profiling of PCOS: insights from the UK Biobank</div>
+            <div class="talk-author">Stylianos Vagios — USA</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:30–10:45</span>
+          <div class="talk-info">
+            <div class="talk-title">Impaired uterine developmental programming in PCOS: impact of reduced dimensions and morphological anomalies on ART pregnancy loss</div>
+            <div class="talk-author">Yun Xie — China</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:45–11:00</span>
+          <div class="talk-info">
+            <div class="talk-title">Extended letrozole protocol versus letrozole-inositol combination for ovulation induction in letrozole-resistant PCOS</div>
+            <div class="talk-author">Ahmed Soliman — Egypt</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">11:00–11:15</span>
+          <div class="talk-info">
+            <div class="talk-title">Inositol supplementation in PCOS: systematic review of RCTs focusing on data integrity</div>
+            <div class="talk-author">Joyce Sung — Australia</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">11:15–11:30</span>
+          <div class="talk-info">
+            <div class="talk-title star">Letrozole versus clomifene ± metformin for ovulation induction in PCOS (LOCI): multicentre 2×2 factorial RCT</div>
+            <div class="talk-author">Pedro Melo — UK</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="urinary" data-block="urinary" data-search="Endometrial preparation to frozen embryo transfer under the spotlight (rFSH+hMG-LH talk) Chairs: Shari Mackens (BE) · Alberto Vaiarelli (IT) Optimising oocyte competence in POSEIDON 3&4: prospective paired-cycle evaluation of rFSH+hMG-derived LH vs rFSH+rLH Durga Rao Gedela — India">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">10:00–11:30</div><br><span class="day-pill dp-tue">Tue 7 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Capital Suite 7–12</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#c89600">Session 46 · Talk ★</span>
+      <div class="sess-title">Endometrial preparation to frozen embryo transfer under the spotlight (rFSH+hMG-LH talk)</div>
+      <div class="sess-chairs">Chairs: Shari Mackens (BE) · Alberto Vaiarelli (IT)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">10:15–10:30</span>
+          <div class="talk-info">
+            <div class="talk-title star">Optimising oocyte competence in POSEIDON 3&4: prospective paired-cycle evaluation of rFSH+hMG-derived LH vs rFSH+rLH</div>
+            <div class="talk-author">Durga Rao Gedela — India</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="urinary" data-block="urinary" data-search="Innovative protocols: new solutions for old problems? Chairs: Annalisa Racca (IT) · Yacoub Khalaf (UK) The 2-shot protocol: a randomised controlled trial of a novel two-injection ovarian stimulation strategy Valeria Donno — Spain Low AMH levels measured by high-sensitivity ELISA in premature ovarian insufficiency: AMH spikes and correlation with oocyte retrieval Eri Kamioka — Japan Time to reappraise IVF stimulation in PCOS? GnRH antagonist from day 1: randomised, double-blinded pilot trial Biswanath Ghosh Dastidar — India Should we modify ovarian stimulation? Within-patient modifications and impact on oocyte yield in subsequent cryopreservation cycles Dana Lasry — Israel Repurposing aminophylline to improve pregnancy outcomes in POSEIDON group 4 patients undergoing ART Yingying Liu — China">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">15:15–16:30</div><br><span class="day-pill dp-tue">Tue 7 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Victoria 1–6</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#c89600">Session 60</span>
+      <div class="sess-title">Innovative protocols: new solutions for old problems?</div>
+      <div class="sess-chairs">Chairs: Annalisa Racca (IT) · Yacoub Khalaf (UK)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">15:15–15:30</span>
+          <div class="talk-info">
+            <div class="talk-title star">The 2-shot protocol: a randomised controlled trial of a novel two-injection ovarian stimulation strategy</div>
+            <div class="talk-author">Valeria Donno — Spain</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">15:30–15:45</span>
+          <div class="talk-info">
+            <div class="talk-title">Low AMH levels measured by high-sensitivity ELISA in premature ovarian insufficiency: AMH spikes and correlation with oocyte retrieval</div>
+            <div class="talk-author">Eri Kamioka — Japan</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">15:45–16:00</span>
+          <div class="talk-info">
+            <div class="talk-title star">Time to reappraise IVF stimulation in PCOS? GnRH antagonist from day 1: randomised, double-blinded pilot trial</div>
+            <div class="talk-author">Biswanath Ghosh Dastidar — India</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">16:00–16:15</span>
+          <div class="talk-info">
+            <div class="talk-title">Should we modify ovarian stimulation? Within-patient modifications and impact on oocyte yield in subsequent cryopreservation cycles</div>
+            <div class="talk-author">Dana Lasry — Israel</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">16:15–16:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Repurposing aminophylline to improve pregnancy outcomes in POSEIDON group 4 patients undergoing ART</div>
+            <div class="talk-author">Yingying Liu — China</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="urinary" data-block="urinary" data-search="Tailoring ovarian stimulation Chairs: Pasquale Petrone (IT) · Françoise Shenfield (UK) The addition of letrozole to gonadotropins in women undergoing ART: systematic review and meta-analysis Evangelia Katsika — UK Optimising oocyte competence in POSEIDON 3&4: rFSH+hMG-derived LH vs rFSH+rLH prospective evaluation Durga Rao Gedela — India Delayed oocyte retrieval improves fertilization and pregnancy outcomes in patients with previous fertilization failure Hongjuan Ye — China Clinical impact of progesterone-to-estradiol ratio on blastocyst development in low-estradiol IVF cycles Kunihiro Enatsu — Japan Targeting insulin resistance prior to IVF in women with PCOS and metabolic syndrome: prospective cohort study Mariya Khmil — Ukraine Factors influencing embryonic development in GnRH agonist-trigger only cycles: mixed-effects retrospective analysis Ana Arnanz — UAE">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">10:00–11:30</div><br><span class="day-pill dp-wed">Wed 8 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Victoria 1–6</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#c89600">Session 80 ★</span>
+      <div class="sess-title">Tailoring ovarian stimulation</div>
+      <div class="sess-chairs">Chairs: Pasquale Petrone (IT) · Françoise Shenfield (UK)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">10:00–10:15</span>
+          <div class="talk-info">
+            <div class="talk-title">The addition of letrozole to gonadotropins in women undergoing ART: systematic review and meta-analysis</div>
+            <div class="talk-author">Evangelia Katsika — UK</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:15–10:30</span>
+          <div class="talk-info">
+            <div class="talk-title star">Optimising oocyte competence in POSEIDON 3&4: rFSH+hMG-derived LH vs rFSH+rLH prospective evaluation</div>
+            <div class="talk-author">Durga Rao Gedela — India</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:30–10:45</span>
+          <div class="talk-info">
+            <div class="talk-title">Delayed oocyte retrieval improves fertilization and pregnancy outcomes in patients with previous fertilization failure</div>
+            <div class="talk-author">Hongjuan Ye — China</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:45–11:00</span>
+          <div class="talk-info">
+            <div class="talk-title">Clinical impact of progesterone-to-estradiol ratio on blastocyst development in low-estradiol IVF cycles</div>
+            <div class="talk-author">Kunihiro Enatsu — Japan</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">11:00–11:15</span>
+          <div class="talk-info">
+            <div class="talk-title">Targeting insulin resistance prior to IVF in women with PCOS and metabolic syndrome: prospective cohort study</div>
+            <div class="talk-author">Mariya Khmil — Ukraine</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">11:15–11:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Factors influencing embryonic development in GnRH agonist-trigger only cycles: mixed-effects retrospective analysis</div>
+            <div class="talk-author">Ana Arnanz — UAE</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="urinary" data-block="urinary" data-search="AMH-guided HP-hMG supplementation individualized follitropin delta NHS IVF ICSI cohort blastocyst yield OHSS cost Gilling-Smith Carol urinary gonadotropin HP-hMG NHS UK poster">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">TBC</div><br><span class="day-pill dp-wed">Wed 8 Jul</span></div>
+    <div class="col-room"><span class="room-pill tbc">Room TBC</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#c89600">Poster P-839 ★ NHS</span>
+      <div class="sess-title">AMH-guided HP-hMG supplementation to individualized follitropin delta in an NHS IVF/ICSI cohort</div>
+      <div class="sess-chairs">Abstract ID: deag083.1166 · Key predictors of blastocyst yield, low OHSS and incremental cost in NHS setting</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body">
+    <div class="talk-row">
+      <span class="talk-time">TBC</span>
+      <div class="talk-info">
+        <div class="talk-title star">AMH-guided HP-hMG supplementation to individualized follitropin delta in an NHS IVF/ICSI cohort is associated with higher blastocyst yield, low OHSS and modest incremental cost</div>
+        <div class="talk-author">Carol Gilling-Smith et al. — UK (NHS) · Poster P-839 · Room TBC — add when confirmed</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="blk-hdr" data-b="ai" style="background:#dc2626;color:white;padding:10px 14px;font-weight:800;font-size:0.9rem;margin-top:14px;border-radius:8px 8px 0 0;">🔴 AI</div>
+<div class="sess-card" data-b="ai" data-block="ai" data-search="MEFS Exchange: Artificial intelligence in reproductive medicine Chairs: Johnny Awwad (Qatar) · Mohamed Aboulghar (Egypt) AI in reproductive medicine: what is real, what is hype, and what actually changes practice Cristina Hickman — UK AI for stimulation personalisation: prediction of response and dose optimisation Marcos Meseguer — Spain AI and the endometrium: imaging-based receptivity, omics integration and clinical decision boundaries Patricia Diaz-Gimeno — Spain AI-powered oocyte assessment: from imaging to decision support Cristina Hickman — UK AI for embryo selection: morphokinetics and multi-modal scoring Marcos Meseguer — Spain Beyond the biopsy: harnessing deep learning for non-invasive ploidy prediction Nikica Zaninovic — USA Large language models and generative AI in IVF care Johnny Awwad — Qatar Designing an AI-integrated fertility clinic: implementation realities and patient pathways Alejandro Chavez Badiola — Mexico">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">09:00–17:00</div><br><span class="day-pill dp-sun">Sun 5 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Trinity 3</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#dc2626">PCC14 · Full day</span>
+      <div class="sess-title">MEFS Exchange: Artificial intelligence in reproductive medicine</div>
+      <div class="sess-chairs">Chairs: Johnny Awwad (Qatar) · Mohamed Aboulghar (Egypt)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">09:00–09:30</span>
+          <div class="talk-info">
+            <div class="talk-title star">AI in reproductive medicine: what is real, what is hype, and what actually changes practice</div>
+            <div class="talk-author">Cristina Hickman — UK</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">09:45–10:15</span>
+          <div class="talk-info">
+            <div class="talk-title star">AI for stimulation personalisation: prediction of response and dose optimisation</div>
+            <div class="talk-author">Marcos Meseguer — Spain</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">11:00–11:30</span>
+          <div class="talk-info">
+            <div class="talk-title">AI and the endometrium: imaging-based receptivity, omics integration and clinical decision boundaries</div>
+            <div class="talk-author">Patricia Diaz-Gimeno — Spain</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">11:45–12:15</span>
+          <div class="talk-info">
+            <div class="talk-title">AI-powered oocyte assessment: from imaging to decision support</div>
+            <div class="talk-author">Cristina Hickman — UK</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">13:30–14:00</span>
+          <div class="talk-info">
+            <div class="talk-title">AI for embryo selection: morphokinetics and multi-modal scoring</div>
+            <div class="talk-author">Marcos Meseguer — Spain</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">14:15–14:45</span>
+          <div class="talk-info">
+            <div class="talk-title">Beyond the biopsy: harnessing deep learning for non-invasive ploidy prediction</div>
+            <div class="talk-author">Nikica Zaninovic — USA</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">15:30–16:00</span>
+          <div class="talk-info">
+            <div class="talk-title">Large language models and generative AI in IVF care</div>
+            <div class="talk-author">Johnny Awwad — Qatar</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">16:15–16:45</span>
+          <div class="talk-info">
+            <div class="talk-title">Designing an AI-integrated fertility clinic: implementation realities and patient pathways</div>
+            <div class="talk-author">Alejandro Chavez Badiola — Mexico</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="ai" data-block="ai" data-search="Debate: AI assisted ovarian stimulation Chairs: Frank J. Broekmans (NL) · Sesh Kamal Sunkara (UK) Robots will be in control Nikolaos P. Polyzos — Spain (Ferring KOL) Humans will be in control Taghride Dahhan — Netherlands Rebuttals Polyzos · Dahhan Open discussion Chaired by Sesh Kamal Sunkara — UK">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">08:30–09:30</div><br><span class="day-pill dp-tue">Tue 7 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Victoria 1–6</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#dc2626">Session 35 · Debate ★</span>
+      <div class="sess-title">Debate: AI assisted ovarian stimulation</div>
+      <div class="sess-chairs">Chairs: Frank J. Broekmans (NL) · Sesh Kamal Sunkara (UK)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">08:30–08:45</span>
+          <div class="talk-info">
+            <div class="talk-title star">Robots will be in control</div>
+            <div class="talk-author">Nikolaos P. Polyzos — Spain (Ferring KOL)</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">08:45–09:00</span>
+          <div class="talk-info">
+            <div class="talk-title">Humans will be in control</div>
+            <div class="talk-author">Taghride Dahhan — Netherlands</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">09:00–09:10</span>
+          <div class="talk-info">
+            <div class="talk-title">Rebuttals</div>
+            <div class="talk-author">Polyzos · Dahhan</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">09:10–09:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Open discussion</div>
+            <div class="talk-author">Chaired by Sesh Kamal Sunkara — UK</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="ai" data-block="ai" data-search="AI-Powered embryology Chairs: Stefano Canosa (IT) · Hannah Newby (UK) Can free-access general-purpose AI reliably predict IVF outcomes? Benchmarking against live-birth results Arth Ladva — India AI-based prediction of developmental competence in rescued MII oocytes derived from GV and MI stages Kenji Ezoe — Japan Beyond developmental milestones: maximum expansion/contraction dynamics as euploidy markers in 1,770 PGT-A blastocysts Juanjo Fraire-Zamora — Spain ROSE, AI-supported workflow system for optimizing donor oocyte management, reduces complete blastulation failure vs random lot assignment Lais Vanzella — Canada A real-time predictive alert system for monitoring IVF laboratory performance using time-lapse-derived embryo features Sandra Marqueño — Spain Conventional morphological grading and AI blastocyst assessment: prevalence of grading discordance and pregnancy rates Ella Krasnitsky — Israel">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">10:00–11:30</div><br><span class="day-pill dp-tue">Tue 7 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Auditorium</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#dc2626">Session 41 ★</span>
+      <div class="sess-title">AI-Powered embryology</div>
+      <div class="sess-chairs">Chairs: Stefano Canosa (IT) · Hannah Newby (UK)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">10:00–10:15</span>
+          <div class="talk-info">
+            <div class="talk-title">Can free-access general-purpose AI reliably predict IVF outcomes? Benchmarking against live-birth results</div>
+            <div class="talk-author">Arth Ladva — India</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:15–10:30</span>
+          <div class="talk-info">
+            <div class="talk-title">AI-based prediction of developmental competence in rescued MII oocytes derived from GV and MI stages</div>
+            <div class="talk-author">Kenji Ezoe — Japan</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:30–10:45</span>
+          <div class="talk-info">
+            <div class="talk-title star">Beyond developmental milestones: maximum expansion/contraction dynamics as euploidy markers in 1,770 PGT-A blastocysts</div>
+            <div class="talk-author">Juanjo Fraire-Zamora — Spain</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:45–11:00</span>
+          <div class="talk-info">
+            <div class="talk-title">ROSE, AI-supported workflow system for optimizing donor oocyte management, reduces complete blastulation failure vs random lot assignment</div>
+            <div class="talk-author">Lais Vanzella — Canada</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">11:00–11:15</span>
+          <div class="talk-info">
+            <div class="talk-title">A real-time predictive alert system for monitoring IVF laboratory performance using time-lapse-derived embryo features</div>
+            <div class="talk-author">Sandra Marqueño — Spain</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">11:15–11:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Conventional morphological grading and AI blastocyst assessment: prevalence of grading discordance and pregnancy rates</div>
+            <div class="talk-author">Ella Krasnitsky — Israel</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="ai" data-block="ai" data-search="The next-generation IVF laboratory Chairs: Sofia Makieva (CH) · Jen Nisbett (UK) First external validation of AI-based oocyte quality score in an Italian population: 20,454 oocytes Laura Mura — Italy Near-real-time adaptive machine learning for personalized continuous quality monitoring in IVF laboratories Inmaculada Vazquez Vazquez — Spain Vision-guided robotic micropipette tracking during oocyte and embryo handling: foundational validation for ART automation Huanyu Tian — UK Evaluation of a semi-automated vitrification system based on a novel hydrogel chip for human and mouse oocyte cryopreservation Shanshan Wang — China Evaluation of a novel microfluidic embryo culture device: efficacy, safety and pregnancy outcomes Virginia Pensabene — UK Extended schedule to include weekends for IVF monitoring does not improve live birth rates Ilan Tur-Kaspa — USA">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">10:00–11:30</div><br><span class="day-pill dp-wed">Wed 8 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Auditorium</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#dc2626">Session 79 ★</span>
+      <div class="sess-title">The next-generation IVF laboratory</div>
+      <div class="sess-chairs">Chairs: Sofia Makieva (CH) · Jen Nisbett (UK)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">10:00–10:15</span>
+          <div class="talk-info">
+            <div class="talk-title star">First external validation of AI-based oocyte quality score in an Italian population: 20,454 oocytes</div>
+            <div class="talk-author">Laura Mura — Italy</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:15–10:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Near-real-time adaptive machine learning for personalized continuous quality monitoring in IVF laboratories</div>
+            <div class="talk-author">Inmaculada Vazquez Vazquez — Spain</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:30–10:45</span>
+          <div class="talk-info">
+            <div class="talk-title">Vision-guided robotic micropipette tracking during oocyte and embryo handling: foundational validation for ART automation</div>
+            <div class="talk-author">Huanyu Tian — UK</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:45–11:00</span>
+          <div class="talk-info">
+            <div class="talk-title">Evaluation of a semi-automated vitrification system based on a novel hydrogel chip for human and mouse oocyte cryopreservation</div>
+            <div class="talk-author">Shanshan Wang — China</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">11:00–11:15</span>
+          <div class="talk-info">
+            <div class="talk-title">Evaluation of a novel microfluidic embryo culture device: efficacy, safety and pregnancy outcomes</div>
+            <div class="talk-author">Virginia Pensabene — UK</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">11:15–11:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Extended schedule to include weekends for IVF monitoring does not improve live birth rates</div>
+            <div class="talk-author">Ilan Tur-Kaspa — USA</div>
+          </div>
+        </div></div>
+</div>
+<div class="blk-hdr" data-b="competitor" style="background:#7c3aed;color:white;padding:10px 14px;font-weight:800;font-size:0.9rem;margin-top:14px;border-radius:8px 8px 0 0;">🟣 Competitors</div>
+<div class="sess-card" data-b="competitor" data-block="competitor" data-search="Decoding follicular dynamics to optimise ovarian stimulation Chairs: Laura Francesca Rienzi (IT) · Samir Hamamah (FR) Powering follicular growth: the pivotal role of androgens Claus Yding Andersen — Denmark The mechanistic contribution of hCG mediated LH activity to ovarian stimulation outcomes Noémie Ranisavljevic — France">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">10:00–11:00</div><br><span class="day-pill dp-mon">Mon 6 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Capital Suites 14–16</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#7c3aed">IBSA ★</span>
+      <div class="sess-title">Decoding follicular dynamics to optimise ovarian stimulation</div>
+      <div class="sess-chairs">Chairs: Laura Francesca Rienzi (IT) · Samir Hamamah (FR)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">10:05–10:30</span>
+          <div class="talk-info">
+            <div class="talk-title star">Powering follicular growth: the pivotal role of androgens</div>
+            <div class="talk-author">Claus Yding Andersen — Denmark</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:30–10:55</span>
+          <div class="talk-info">
+            <div class="talk-title star">The mechanistic contribution of hCG mediated LH activity to ovarian stimulation outcomes</div>
+            <div class="talk-author">Noémie Ranisavljevic — France</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="competitor" data-block="competitor" data-search="Mind the Gap in ART: Every cycle counts Chair: Stuart Lavery (UK) Starting the fertility journey: are you on board? Hans Ivar Hanevik — Norway Follicular development: new insights to understand the tracks Francesca Duncan — USA Connecting the lines: embryo quality assessment with the use of AI Marcos Meseguer — Spain Approaching final destination: making every cycle count Sesh Kamal Sunkara — UK">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">11:45–13:00</div><br><span class="day-pill dp-mon">Mon 6 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Auditorium</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#7c3aed">Merck KGaA ★</span>
+      <div class="sess-title">Mind the Gap in ART: Every cycle counts</div>
+      <div class="sess-chairs">Chair: Stuart Lavery (UK)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">11:50–12:05</span>
+          <div class="talk-info">
+            <div class="talk-title">Starting the fertility journey: are you on board?</div>
+            <div class="talk-author">Hans Ivar Hanevik — Norway</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">12:05–12:20</span>
+          <div class="talk-info">
+            <div class="talk-title">Follicular development: new insights to understand the tracks</div>
+            <div class="talk-author">Francesca Duncan — USA</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">12:20–12:35</span>
+          <div class="talk-info">
+            <div class="talk-title star">Connecting the lines: embryo quality assessment with the use of AI</div>
+            <div class="talk-author">Marcos Meseguer — Spain</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">12:35–12:50</span>
+          <div class="talk-info">
+            <div class="talk-title star">Approaching final destination: making every cycle count</div>
+            <div class="talk-author">Sesh Kamal Sunkara — UK</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="competitor" data-block="competitor" data-search="Tailoring Ovarian Stimulation Regimens to Patients and Outcomes  Who, When and Why in Ovarian Stimulation Christos Venetis — Greece Helping to Maximize Yield in Ovarian Stimulation Dominic Stoop — Belgium">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">13:15–14:15</div><br><span class="day-pill dp-mon">Mon 6 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Capital Suites 14–16</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#7c3aed">Organon</span>
+      <div class="sess-title">Tailoring Ovarian Stimulation Regimens to Patients and Outcomes</div>
+      
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">13:25</span>
+          <div class="talk-info">
+            <div class="talk-title">Who, When and Why in Ovarian Stimulation</div>
+            <div class="talk-author">Christos Venetis — Greece</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">13:50</span>
+          <div class="talk-info">
+            <div class="talk-title">Helping to Maximize Yield in Ovarian Stimulation</div>
+            <div class="talk-author">Dominic Stoop — Belgium</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="competitor" data-block="competitor" data-search="Modern ART and real-world complexity Chair: Kate Devine (USA) Aligning evidence with real-world complexity Nikolaos P. Polyzos — Spain Follitropin delta: precision science for everyday ART Christophe Blockeel — Belgium The ART of nuance: Your need with HP-hMG Scott Nelson — UK">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">14:00–15:15</div><br><span class="day-pill dp-mon">Mon 6 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Auditorium</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#7c3aed">Ferring ★</span>
+      <div class="sess-title">Modern ART and real-world complexity</div>
+      <div class="sess-chairs">Chair: Kate Devine (USA)</div><div class="sess-note">⚠ Follitropin delta AND HP-hMG in same session — key competitive intelligence</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">14:10–14:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Aligning evidence with real-world complexity</div>
+            <div class="talk-author">Nikolaos P. Polyzos — Spain</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">14:30–14:50</span>
+          <div class="talk-info">
+            <div class="talk-title">Follitropin delta: precision science for everyday ART</div>
+            <div class="talk-author">Christophe Blockeel — Belgium</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">14:50–15:10</span>
+          <div class="talk-info">
+            <div class="talk-title star">The ART of nuance: Your need with HP-hMG</div>
+            <div class="talk-author">Scott Nelson — UK</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="competitor" data-block="competitor" data-search="Progesterone in Early Pregnancy: Current Evidence and Future Research Horizons Chair: Peter Humaidan (Denmark) Luteal phase defect and reproductive outcomes: current evidence and research priorities Pedro Melo — UK Comparisons of luteal support from real world evidence and future directions Tom Bamford — UK">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">09:30–10:30</div><br><span class="day-pill dp-tue">Tue 7 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Capital Suites 14–16</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#7c3aed">Besins ★</span>
+      <div class="sess-title">Progesterone in Early Pregnancy: Current Evidence and Future Research Horizons</div>
+      <div class="sess-chairs">Chair: Peter Humaidan (Denmark)</div><div class="sess-note">⚠ Competitive intelligence on luteal support positioning in UK</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">09:35–09:55</span>
+          <div class="talk-info">
+            <div class="talk-title star">Luteal phase defect and reproductive outcomes: current evidence and research priorities</div>
+            <div class="talk-author">Pedro Melo — UK</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">09:55–10:15</span>
+          <div class="talk-info">
+            <div class="talk-title star">Comparisons of luteal support from real world evidence and future directions</div>
+            <div class="talk-author">Tom Bamford — UK</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="competitor" data-block="competitor" data-search=""Are We Overtreating Women When the Issue Lies with Men?" Chair: Anja Pinborg (Denmark) The hidden burden: when women carry the treatment load for male infertility Antonio Pellicer — Italy Looking ahead: paternal age and its impact on offspring health Darren Griffin — UK Male infertility in 2031: evolving challenges, emerging solutions and predictions Chris Barratt — UK">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">11:45–13:00</div><br><span class="day-pill dp-tue">Tue 7 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Auditorium</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#7c3aed">Gedeon Richter</span>
+      <div class="sess-title">"Are We Overtreating Women When the Issue Lies with Men?"</div>
+      <div class="sess-chairs">Chair: Anja Pinborg (Denmark)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">11:50–12:10</span>
+          <div class="talk-info">
+            <div class="talk-title star">The hidden burden: when women carry the treatment load for male infertility</div>
+            <div class="talk-author">Antonio Pellicer — Italy</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">12:10–12:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Looking ahead: paternal age and its impact on offspring health</div>
+            <div class="talk-author">Darren Griffin — UK</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">12:30–12:50</span>
+          <div class="talk-info">
+            <div class="talk-title">Male infertility in 2031: evolving challenges, emerging solutions and predictions</div>
+            <div class="talk-author">Chris Barratt — UK</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="competitor" data-block="competitor" data-search="The Fertility Continuum: Horizon 2030 — Reimagining the infertility journey  Retrospective: the art of IVF Willem Ombelet — Belgium Clinical excellence: the science of IVF Peter Platteau · Yulia Koloda — Belgium / Russia Future readiness: the ecosystem of IVF Peter Platteau · Willem Ombelet · Yulia Koloda">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">12:45–13:45</div><br><span class="day-pill dp-tue">Tue 7 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Capital Suites 14–16</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#7c3aed">BSV</span>
+      <div class="sess-title">The Fertility Continuum: Horizon 2030 — Reimagining the infertility journey</div>
+      
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">12:45–12:55</span>
+          <div class="talk-info">
+            <div class="talk-title">Retrospective: the art of IVF</div>
+            <div class="talk-author">Willem Ombelet — Belgium</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">12:55–13:10</span>
+          <div class="talk-info">
+            <div class="talk-title">Clinical excellence: the science of IVF</div>
+            <div class="talk-author">Peter Platteau · Yulia Koloda — Belgium / Russia</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">13:10–13:35</span>
+          <div class="talk-info">
+            <div class="talk-title">Future readiness: the ecosystem of IVF</div>
+            <div class="talk-author">Peter Platteau · Willem Ombelet · Yulia Koloda</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="competitor" data-block="competitor" data-search="Tackling fertility decline in a changing society Chairs: Anja Pinborg (DK) · Richard Anderson (UK) Why aren't women having babies anymore? Jacky Boivin — UK Fertility awareness: the new family planning Joyce Harper — UK Is elective fertility preservation really effective or missing the point? Nikolaos P. Polyzos — Spain Management options to maximize success in the face of age Ernesto Bosch Aparicio — Spain">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">14:00–15:15</div><br><span class="day-pill dp-tue">Tue 7 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Capital Suites 14–16</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#7c3aed">IBSA ★</span>
+      <div class="sess-title">Tackling fertility decline in a changing society</div>
+      <div class="sess-chairs">Chairs: Anja Pinborg (DK) · Richard Anderson (UK)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">14:05–14:20</span>
+          <div class="talk-info">
+            <div class="talk-title">Why aren't women having babies anymore?</div>
+            <div class="talk-author">Jacky Boivin — UK</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">14:20–14:35</span>
+          <div class="talk-info">
+            <div class="talk-title">Fertility awareness: the new family planning</div>
+            <div class="talk-author">Joyce Harper — UK</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">14:35–14:50</span>
+          <div class="talk-info">
+            <div class="talk-title">Is elective fertility preservation really effective or missing the point?</div>
+            <div class="talk-author">Nikolaos P. Polyzos — Spain</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">14:50–15:05</span>
+          <div class="talk-info">
+            <div class="talk-title star">Management options to maximize success in the face of age</div>
+            <div class="talk-author">Ernesto Bosch Aparicio — Spain</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="competitor" data-block="competitor" data-search="Metformin & pregnancy: Focus on Diabetes and PCOS/PMOS Chair: Anju Joham (Australia) Metformin in pregnancies complicated by type 2 diabetes — where do we stand now? Christine Newman — Ireland Metformin for ovulation induction in women with PCOS/PMOS Anju Joham — Australia">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">14:30–15:15</div><br><span class="day-pill dp-tue">Tue 7 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Auditorium</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#7c3aed">Merck</span>
+      <div class="sess-title">Metformin & pregnancy: Focus on Diabetes and PCOS/PMOS</div>
+      <div class="sess-chairs">Chair: Anju Joham (Australia)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">14:32–14:52</span>
+          <div class="talk-info">
+            <div class="talk-title star">Metformin in pregnancies complicated by type 2 diabetes — where do we stand now?</div>
+            <div class="talk-author">Christine Newman — Ireland</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">14:52–15:12</span>
+          <div class="talk-info">
+            <div class="talk-title star">Metformin for ovulation induction in women with PCOS/PMOS</div>
+            <div class="talk-author">Anju Joham — Australia</div>
+          </div>
+        </div></div>
+</div>
+<div class="blk-hdr" data-b="poseidon" style="background:#ea580c;color:white;padding:10px 14px;font-weight:800;font-size:0.9rem;margin-top:14px;border-radius:8px 8px 0 0;">🟠 POSEIDON</div>
+<div class="sess-card" data-b="poseidon" data-block="poseidon" data-search="Emerging regenerative strategies for gamete and ovarian function in ART Chair: Varsha Jain (UK) Evaluating the efficacy of intraovarian HucMSC-exosome treatment vs PRP: advancing follicular reactivation in women of advanced maternal age Ulyana Dorofeyeva — Ukraine Tubal extracellular vesicles from human fallopian tubes and derived organoids promote the maintenance of sperm fertilising capacity Nicolas Gatimel — France Mouse embryonic stem cell-derived exosomes rejuvenate oocyte quality by enhancing mitochondria during female reproductive aging Xuemei Liu — China Intraovarian platelet-rich plasma in poor ovarian reserve: does route of administration influence ovarian responsiveness? Harshith DJ — India">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">14:00–15:00</div><br><span class="day-pill dp-mon">Mon 6 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">George V 3+4</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#ea580c">Session 18</span>
+      <div class="sess-title">Emerging regenerative strategies for gamete and ovarian function in ART</div>
+      <div class="sess-chairs">Chair: Varsha Jain (UK)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">14:00–14:15</span>
+          <div class="talk-info">
+            <div class="talk-title">Evaluating the efficacy of intraovarian HucMSC-exosome treatment vs PRP: advancing follicular reactivation in women of advanced maternal age</div>
+            <div class="talk-author">Ulyana Dorofeyeva — Ukraine</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">14:15–14:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Tubal extracellular vesicles from human fallopian tubes and derived organoids promote the maintenance of sperm fertilising capacity</div>
+            <div class="talk-author">Nicolas Gatimel — France</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">14:30–14:45</span>
+          <div class="talk-info">
+            <div class="talk-title">Mouse embryonic stem cell-derived exosomes rejuvenate oocyte quality by enhancing mitochondria during female reproductive aging</div>
+            <div class="talk-author">Xuemei Liu — China</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">14:45–15:00</span>
+          <div class="talk-info">
+            <div class="talk-title star">Intraovarian platelet-rich plasma in poor ovarian reserve: does route of administration influence ovarian responsiveness?</div>
+            <div class="talk-author">Harshith DJ — India</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="poseidon" data-block="poseidon" data-search="Low response: any light at the end of the tunnel? Chairs: Kirsten L.T. Macklon (DK) · Ying C. Cheong (UK) RANKL and OPG are age-dependent novel regulators of ovarian folliculogenesis Lív Bech Árting — Denmark IVF versus conversion to IUI in poor ovarian responders: open-label, randomised, multicentre non-inferiority trial Pierre-Emmanuel Bouet — France Does stimulation protocol determine optimal trigger strategy? Multicentre RCT: sequential double vs simultaneous dual trigger in POSEIDON 3–4 Parinaaz Parhar — India Endometriosis and ovarian reserve: a cohort study Brianna Ghali — Canada Intraovarian PRP does not improve embryo quality or ovarian response in DOR: randomised controlled trial David H. Barad — USA Progestin-primed ovarian stimulation versus GnRH antagonist in ICSI cycles with DOR: prospective randomised study Gokalp Oner — Turkey">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">10:00–11:30</div><br><span class="day-pill dp-tue">Tue 7 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Victoria 1–6</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#ea580c">Session 42 ★</span>
+      <div class="sess-title">Low response: any light at the end of the tunnel?</div>
+      <div class="sess-chairs">Chairs: Kirsten L.T. Macklon (DK) · Ying C. Cheong (UK)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">10:00–10:15</span>
+          <div class="talk-info">
+            <div class="talk-title">RANKL and OPG are age-dependent novel regulators of ovarian folliculogenesis</div>
+            <div class="talk-author">Lív Bech Árting — Denmark</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:15–10:30</span>
+          <div class="talk-info">
+            <div class="talk-title">IVF versus conversion to IUI in poor ovarian responders: open-label, randomised, multicentre non-inferiority trial</div>
+            <div class="talk-author">Pierre-Emmanuel Bouet — France</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:30–10:45</span>
+          <div class="talk-info">
+            <div class="talk-title star">Does stimulation protocol determine optimal trigger strategy? Multicentre RCT: sequential double vs simultaneous dual trigger in POSEIDON 3–4</div>
+            <div class="talk-author">Parinaaz Parhar — India</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:45–11:00</span>
+          <div class="talk-info">
+            <div class="talk-title">Endometriosis and ovarian reserve: a cohort study</div>
+            <div class="talk-author">Brianna Ghali — Canada</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">11:00–11:15</span>
+          <div class="talk-info">
+            <div class="talk-title">Intraovarian PRP does not improve embryo quality or ovarian response in DOR: randomised controlled trial</div>
+            <div class="talk-author">David H. Barad — USA</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">11:15–11:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Progestin-primed ovarian stimulation versus GnRH antagonist in ICSI cycles with DOR: prospective randomised study</div>
+            <div class="talk-author">Gokalp Oner — Turkey</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="poseidon" data-block="poseidon" data-search="Innovative protocols: new solutions for old problems? Chairs: Annalisa Racca (IT) · Yacoub Khalaf (UK) The 2-shot protocol: a randomised controlled trial of a novel two-injection ovarian stimulation strategy Valeria Donno — Spain Low AMH levels by high-sensitivity ELISA in premature ovarian insufficiency: AMH spikes and correlation with oocyte retrieval Eri Kamioka — Japan Time to reappraise IVF stimulation in PCOS? GnRH antagonist from day 1: randomised double-blinded pilot trial Biswanath Ghosh Dastidar — India Should we modify ovarian stimulation? Within-patient modifications and impact on oocyte yield in subsequent cryopreservation cycles Dana Lasry — Israel Repurposing aminophylline to improve outcomes in POSEIDON group 4 patients undergoing ART Yingying Liu — China">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">15:15–16:30</div><br><span class="day-pill dp-tue">Tue 7 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Victoria 1–6</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#ea580c">Session 60</span>
+      <div class="sess-title">Innovative protocols: new solutions for old problems?</div>
+      <div class="sess-chairs">Chairs: Annalisa Racca (IT) · Yacoub Khalaf (UK)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">15:15–15:30</span>
+          <div class="talk-info">
+            <div class="talk-title star">The 2-shot protocol: a randomised controlled trial of a novel two-injection ovarian stimulation strategy</div>
+            <div class="talk-author">Valeria Donno — Spain</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">15:30–15:45</span>
+          <div class="talk-info">
+            <div class="talk-title">Low AMH levels by high-sensitivity ELISA in premature ovarian insufficiency: AMH spikes and correlation with oocyte retrieval</div>
+            <div class="talk-author">Eri Kamioka — Japan</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">15:45–16:00</span>
+          <div class="talk-info">
+            <div class="talk-title star">Time to reappraise IVF stimulation in PCOS? GnRH antagonist from day 1: randomised double-blinded pilot trial</div>
+            <div class="talk-author">Biswanath Ghosh Dastidar — India</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">16:00–16:15</span>
+          <div class="talk-info">
+            <div class="talk-title">Should we modify ovarian stimulation? Within-patient modifications and impact on oocyte yield in subsequent cryopreservation cycles</div>
+            <div class="talk-author">Dana Lasry — Israel</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">16:15–16:30</span>
+          <div class="talk-info">
+            <div class="talk-title star">Repurposing aminophylline to improve outcomes in POSEIDON group 4 patients undergoing ART</div>
+            <div class="talk-author">Yingying Liu — China</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="poseidon" data-block="poseidon" data-search="The Blastocyst story Chairs: Giovanni Coticchio (IT) · Hannah Newby (UK) Impact of IVF versus ICSI on likelihood of obtaining at least one usable blastocyst in patients who previously failed to form a blastocyst Gaurav Majumdar — India Human recombinant hyaluronidase increases denudation time without improving fertilization or blastocyst quality: paired sibling-oocyte study Iris Bernal Araque — Spain Trophectoderm structural parameters from time-lapse-based 3D blastocyst reconstruction: impacts on clinical and live birth outcomes Bo Huang — China Non-linear association between endometrial thickness and fetal heartbeat, with potential role for trophectoderm quality under thin endometrium Hye Jun Lee — South Korea Disentangling embryo scarcity from reproductive competence in POSEIDON Group 3: mediation-based analysis of cumulative live birth Varalakshmi Yakasiri — India Exploring lineage-specific transcriptomic landscapes of the human blastocyst across developmental, fertilisation method and parental contexts Lucile Ferreux — France">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">10:00–11:30</div><br><span class="day-pill dp-wed">Wed 8 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">George V 3+4</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#ea580c">Session 83</span>
+      <div class="sess-title">The Blastocyst story</div>
+      <div class="sess-chairs">Chairs: Giovanni Coticchio (IT) · Hannah Newby (UK)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">10:00–10:15</span>
+          <div class="talk-info">
+            <div class="talk-title">Impact of IVF versus ICSI on likelihood of obtaining at least one usable blastocyst in patients who previously failed to form a blastocyst</div>
+            <div class="talk-author">Gaurav Majumdar — India</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:15–10:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Human recombinant hyaluronidase increases denudation time without improving fertilization or blastocyst quality: paired sibling-oocyte study</div>
+            <div class="talk-author">Iris Bernal Araque — Spain</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:30–10:45</span>
+          <div class="talk-info">
+            <div class="talk-title">Trophectoderm structural parameters from time-lapse-based 3D blastocyst reconstruction: impacts on clinical and live birth outcomes</div>
+            <div class="talk-author">Bo Huang — China</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:45–11:00</span>
+          <div class="talk-info">
+            <div class="talk-title">Non-linear association between endometrial thickness and fetal heartbeat, with potential role for trophectoderm quality under thin endometrium</div>
+            <div class="talk-author">Hye Jun Lee — South Korea</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">11:00–11:15</span>
+          <div class="talk-info">
+            <div class="talk-title star">Disentangling embryo scarcity from reproductive competence in POSEIDON Group 3: mediation-based analysis of cumulative live birth</div>
+            <div class="talk-author">Varalakshmi Yakasiri — India</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">11:15–11:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Exploring lineage-specific transcriptomic landscapes of the human blastocyst across developmental, fertilisation method and parental contexts</div>
+            <div class="talk-author">Lucile Ferreux — France</div>
+          </div>
+        </div></div>
+</div>
+<div class="sess-card" data-b="poseidon" data-block="poseidon" data-search="From metabolism to oocyte health Chairs: George Lainas (GR) · Melanie Davies (UK) BMI does not significantly impact age-adjusted AMH levels: single-site analysis of 7,500 patients Amy Ng — USA Effects of melatonin on ovarian function, gametes and embryonic development in aged mice Qingchen Cui — China Molecular biomarkers of mitochondrial function and inflammation in women with poor ovarian response Anna Sandager Hansen — Denmark Serum IGF-1 stratifies live birth prognosis and defines growth hormone candidates in advanced-age ART Lu Luo — China Impact of thyroid autoimmunity on reproductive outcomes after IUI and IVF/ICSI in euthyroid infertile women Laura van Loendersloot — Netherlands IGFBP4 inhibits granulosa cell proliferation via YAP signaling and is elevated in women with premature ovarian insufficiency Qianhui Hu — China">
+  <div class="sess-hdr" onclick="toggleCard(this.parentNode)">
+    <div class="col-time"><div class="time-pill">10:00–11:30</div><br><span class="day-pill dp-wed">Wed 8 Jul</span></div>
+    <div class="col-room"><span class="room-pill ">Capital Suite 7–12</span></div>
+    <div class="col-info">
+      <span class="type-pill" style="background:#ea580c">Session 84 ★</span>
+      <div class="sess-title">From metabolism to oocyte health</div>
+      <div class="sess-chairs">Chairs: George Lainas (GR) · Melanie Davies (UK)</div>
+    </div>
+    <span class="expand-icon">▾</span>
+  </div>
+  <div class="talks-body"><div class="talk-row">
+          <span class="talk-time">10:00–10:15</span>
+          <div class="talk-info">
+            <div class="talk-title">BMI does not significantly impact age-adjusted AMH levels: single-site analysis of 7,500 patients</div>
+            <div class="talk-author">Amy Ng — USA</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:15–10:30</span>
+          <div class="talk-info">
+            <div class="talk-title">Effects of melatonin on ovarian function, gametes and embryonic development in aged mice</div>
+            <div class="talk-author">Qingchen Cui — China</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:30–10:45</span>
+          <div class="talk-info">
+            <div class="talk-title star">Molecular biomarkers of mitochondrial function and inflammation in women with poor ovarian response</div>
+            <div class="talk-author">Anna Sandager Hansen — Denmark</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">10:45–11:00</span>
+          <div class="talk-info">
+            <div class="talk-title star">Serum IGF-1 stratifies live birth prognosis and defines growth hormone candidates in advanced-age ART</div>
+            <div class="talk-author">Lu Luo — China</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">11:00–11:15</span>
+          <div class="talk-info">
+            <div class="talk-title">Impact of thyroid autoimmunity on reproductive outcomes after IUI and IVF/ICSI in euthyroid infertile women</div>
+            <div class="talk-author">Laura van Loendersloot — Netherlands</div>
+          </div>
+        </div><div class="talk-row">
+          <span class="talk-time">11:15–11:30</span>
+          <div class="talk-info">
+            <div class="talk-title">IGFBP4 inhibits granulosa cell proliferation via YAP signaling and is elevated in women with premature ovarian insufficiency</div>
+            <div class="talk-author">Qianhui Hu — China</div>
+          </div>
+        </div></div>
+</div>
+
+</div>
+
+<script>
+var cur = 'all';
+
+function go(name, el) {
+  cur = name;
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+  el.classList.add('active');
+  document.getElementById('si').value = '';
+  document.getElementById('src-count').textContent = '';
+
+  // Cards
+  document.querySelectorAll('.sess-card').forEach(function(c){
+    c.style.display = (name==='all' || c.getAttribute('data-b')===name) ? '' : 'none';
+  });
+  // Block headers
+  document.querySelectorAll('.blk-hdr').forEach(function(h){
+    h.style.display = (name==='all' || h.getAttribute('data-b')===name) ? '' : 'none';
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleCard(card) {
+  card.classList.toggle('open');
+}
+
+function doSearch() {
+  var q = document.getElementById('si').value.trim().toLowerCase();
+  if (!q) { clearSearch(); return; }
+  var hits = 0;
+  document.querySelectorAll('.blk-hdr').forEach(function(h){ h.style.display='none'; });
+  document.querySelectorAll('.sess-card').forEach(function(c){
+    var txt = (c.textContent||'').toLowerCase();
+    var show = txt.includes(q);
+    c.style.display = show ? '' : 'none';
+    if (show) hits++;
+  });
+  document.getElementById('src-count').textContent = hits ? hits+' result'+(hits>1?'s':'') : '0 results';
+}
+
+function clearSearch() {
+  document.getElementById('si').value = '';
+  document.getElementById('src-count').textContent = '';
+  var activeTab = document.querySelector('.tab.active');
+  go(cur, activeTab);
+}
+</script>
+</body>
+</html>
